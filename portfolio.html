@@ -1,0 +1,261 @@
+<!DOCTYPE html> 
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio</title>
+
+<style>
+/* ==== RESET ==== */
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Poppins",sans-serif;}
+html,body{height:100%;scroll-behavior:smooth;background:#fffafc;color:#333;}
+a{text-decoration:none;color:inherit;}
+
+/* ==== SIDEBAR ==== */
+.sidebar{
+  position:fixed;top:0;left:0;width:80px;height:100vh;
+  background:linear-gradient(180deg,#fde2e4,#dbeafe,#d1fae5);
+  border-right:2px solid rgba(0,0,0,.1);
+  display:flex;flex-direction:column;align-items:center;padding-top:30px;
+  transition:width .4s;z-index:100;
+}
+.sidebar:hover{width:240px;}
+.sidebar .logo{
+  font-size:1.5em;font-weight:700;color:#7e22ce;margin-bottom:40px;opacity:0;transition:opacity .5s;
+}
+.sidebar:hover .logo{opacity:1;}
+.nav-link{
+  display:flex;align-items:center;width:100%;color:#444;padding:15px 25px;transition:background .3s,color .3s;
+}
+.nav-link:hover{background:rgba(255,255,255,.4);color:#7e22ce;}
+.nav-link.active{background:rgba(255,255,255,.6);color:#7e22ce;font-weight:600;}
+.icon{font-size:1.4em;margin-right:12px;min-width:35px;text-align:center;}
+.link-text{opacity:0;transition:opacity .3s ease;white-space:nowrap;}
+.sidebar:hover .link-text{opacity:1;}
+
+/* ==== MAIN CONTENT ==== */
+main{margin-left:80px;transition:margin-left .4s;}
+.sidebar:hover ~ main{margin-left:240px;}
+section{
+  min-height:120vh;
+  padding:120px 80px;
+  text-align:center;
+  transition:opacity .8s ease, transform .8s ease;
+  opacity:0;
+  transform:translateY(40px);
+}
+section.visible{opacity:1;transform:translateY(0);}
+h2{font-size:3em;margin-bottom:20px;color:#6d28d9;}
+p{max-width:750px;margin:0 auto;color:#444;line-height:1.7;font-size:1.1em;}
+
+/* ==== HOME ==== */
+#home{
+  background:linear-gradient(120deg,#fde2e4,#dbeafe,#d1fae5);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+}
+#home h1{font-size:4em;color:#5b21b6;margin-bottom:10px;}
+#home .subtitle{font-size:1.3em;color:#6b7280;margin-bottom:30px;}
+.typewriter{
+  display:inline-block;
+  border-right:3px solid #a78bfa;
+  white-space:nowrap;
+  overflow:hidden;
+  font-weight:600;
+  color:#7e22ce;
+  animation:typing 4s steps(30) infinite;
+}
+
+/* ==== ANIMATIONS ==== */
+@keyframes typing{from{width:0}to{width:100%}}
+@keyframes float{
+  0%{transform:translate(0,0);}
+  50%{transform:translate(50px,-60px);}
+  100%{transform:translate(0,0);}
+}
+
+/* ==== BULLES ==== */
+.bubble{
+  position:absolute;
+  border-radius:50%;
+  opacity:.3;
+  background:radial-gradient(circle,#c7d2fe,#e0e7ff);
+  animation:float 12s infinite ease-in-out alternate;
+}
+
+/* ==== SECTIONS ==== */
+#about{background:linear-gradient(120deg,#fff1f2,#fce7f3,#fde2e4);}
+#skills{background:linear-gradient(135deg,#d1fae5,#fef9c3,#fef3c7);}
+#projects{background:linear-gradient(135deg,#ede9fe,#f5d0fe,#e0f2fe);}
+#documents{background:linear-gradient(135deg,#e0f2fe,#fdf4ff);}
+#certifications{background:linear-gradient(135deg,#dcfce7,#fef9c3);}
+#veille{background:linear-gradient(135deg,#fce7f3,#ede9fe);}
+#contact{background:linear-gradient(135deg,#fef3c7,#fde68a,#fff1f2);}
+
+/* ==== SKILLS ==== */
+.skills-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+  justify-content:center;
+  margin-top:40px;
+}
+.skill{
+  background:#fefce8;
+  padding:14px 22px;
+  border-radius:20px;
+  font-weight:600;
+  color:#047857;
+  box-shadow:0 3px 10px rgba(0,0,0,.05);
+}
+
+/* ==== PROJECTS ==== */
+.projects-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+  margin-top:40px;
+}
+.project{
+  background:#faf5ff;
+  padding:25px;
+  border-radius:10px;
+  box-shadow:0 5px 10px rgba(0,0,0,.05);
+}
+.project img{width:100%;border-radius:8px;margin-bottom:12px;}
+
+/* ==== CONTACT ==== */
+form{
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+  max-width:500px;
+  margin:30px auto;
+}
+input,textarea{
+  padding:12px;
+  border:1px solid #e9d5ff;
+  border-radius:5px;
+}
+button{
+  padding:12px;
+  border:none;
+  background:#c4b5fd;
+  border-radius:5px;
+  font-weight:600;
+}
+
+/* ==== FOOTER ==== */
+footer{text-align:center;padding:25px;background:#faf5ff;color:#6b7280;}
+</style>
+</head>
+
+<body>
+
+<nav class="sidebar">
+  <div class="logo">🌸 Menu</div>
+  <a href="#home" class="nav-link active"><span class="icon">🏠</span><span class="link-text">Accueil</span></a>
+  <a href="#about" class="nav-link"><span class="icon">👩‍💻</span><span class="link-text">À propos</span></a>
+  <a href="#skills" class="nav-link"><span class="icon">✨</span><span class="link-text">Compétences</span></a>
+  <a href="#projects" class="nav-link"><span class="icon">💼</span><span class="link-text">Projets</span></a>
+  <a href="#documents" class="nav-link"><span class="icon">📄</span><span class="link-text">Documents</span></a>
+  <a href="#certifications" class="nav-link"><span class="icon">🎓</span><span class="link-text">Certifications</span></a>
+  <a href="#veille" class="nav-link"><span class="icon">🔍</span><span class="link-text">Veille technologique</span></a>
+  <a href="#contact" class="nav-link"><span class="icon">📬</span><span class="link-text">Contact</span></a>
+</nav>
+
+<main>
+
+<section id="home">
+  <h1>Bienvenue</h1>
+  <div class="subtitle">
+    <span class="typewriter">Je m'appelle Sanae Bouiaoumad et je suis étudiante en informatique</span>
+  </div>
+  <div class="bubble" style="width:80px;height:80px;top:20%;left:30%;"></div>
+  <div class="bubble" style="width:60px;height:60px;top:60%;left:70%;"></div>
+</section>
+
+<section id="about">
+  <h2>À propos</h2>
+  <p>.</p>
+</section>
+
+<section id="skills">
+  <h2>Mes compétences</h2>
+  <div class="skills-list">
+    <div class="skill">HTML / CSS</div>
+    <div class="skill">JavaScript</div>
+    <div class="skill">Python</div>
+    <div class="skill">SQL</div>
+    <div class="skill">Figma</div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Mes projets</h2>
+  <div class="projects-grid">
+    <div class="project"><img src="https://via.placeholder.com/300x180"><p>.</p></div>
+    <div class="project"><img src="https://via.placeholder.com/300x180"><p>.</p></div>
+  </div>
+</section>
+
+<section id="documents">
+  <h2>Documents</h2>
+  <p>.</p>
+</section>
+
+<section id="certifications">
+  <h2>Certifications</h2>
+  <p>.</p>
+</section>
+
+<section id="veille">
+  <h2>Veille technologique</h2>
+  <p>.</p>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <form>
+    <input type="text" placeholder="Nom">
+    <input type="email" placeholder="Email">
+    <textarea placeholder="Message"></textarea>
+    <button>Envoyer</button>
+  </form>
+</section>
+
+<footer>© 2025 — BTS SIO</footer>
+
+</main>
+
+<script>
+const sections=document.querySelectorAll("section");
+const links=document.querySelectorAll(".nav-link");
+
+window.addEventListener("scroll",()=>{
+  let current="";
+  sections.forEach(section=>{
+    if(scrollY>=section.offsetTop-150){
+      current=section.id;
+    }
+  });
+  links.forEach(link=>{
+    link.classList.remove("active");
+    if(link.getAttribute("href").includes(current)){
+      link.classList.add("active");
+    }
+  });
+  sections.forEach(section=>{
+    if(section.getBoundingClientRect().top<window.innerHeight-150){
+      section.classList.add("visible");
+    }
+  });
+});
+</script>
+
+</body>
+</html>
